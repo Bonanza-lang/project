@@ -1,0 +1,38 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Книжный магазин — Главная страница{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <section class="hero">
+        <h1 class="hero_title">Откройте новый мир книг</h1>
+        <p class="hero_subtitle">Тщательно отобранная коллекция литературных произведений</p>
+    </section>
+
+    <section class="popular">
+        <h2 class="popular_title">Самые популярные книги</h2>
+
+        <div class="books-grid">
+            {% for book in books %}
+                <a href="{% url 'books:book_detail' book.slug %}" class="book-card">
+                    {% if book.image %}
+                        <img class="book-card_cover" src="{{ book.image.url }}" alt="{{ book.title }}">
+                    {% else %}
+                        <div class="book-card_cover"></div>
+                    {% endif %}
+                    <h3 class="book-card_title">{{ book.title }}</h3>
+                    <p class="book-card_author">
+                        {% for author in book.authors.all %}
+                            {{ author.name }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </p>
+                </a>
+            {% empty %}
+                <p>Пока нет книг в каталоге.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+{% endblock %}

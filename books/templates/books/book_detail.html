@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ book.title }} — Книжная полка{% endblock %}
+{% block body_class %}book-page-body{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="book-page">
+
+        <div class="book-cover">
+            {% if book.image %}
+                <img src="{{ book.image.url }}" alt="{{ book.title }}" style="width:100%;height:100%;object-fit:cover;">
+            {% else %}
+                <span class="book-cover-placeholder">[Обложка книги]</span>
+            {% endif %}
+        </div>
+
+        <div class="book-info">
+            <h1>{{ book.title }}</h1>
+
+            <div class="book-meta">
+                <p>
+                    <strong>Автор{% if book.authors.count > 1 %}ы{% endif %}:</strong>
+                    <span>
+                        {% for author in book.authors.all %}
+                            {{ author.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}—{% endfor %}
+                    </span>
+                </p>
+                <p>
+                    <strong>Жанр{% if book.genres.count > 1 %}ы{% endif %}:</strong>
+                    <span>
+                        {% for genre in book.genres.all %}
+                            {{ genre.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}—{% endfor %}
+                    </span>
+                </p>
+            </div>
+
+            <p class="book-price">{{ book.price|floatformat:0 }} ₽</p>
+
+            <button class="add-to-cart-btn" data-book-id="{{ book.pk }}">Добавить в корзину</button>
+
+            {% if book.description %}
+            <div class="book-description">
+                <h2>Описание</h2>
+                <p>{{ book.description|linebreaksbr }}</p>
+            </div>
+            {% endif %}
+
+            <div class="book-details">
+                <h2>Характеристики</h2>
+                <ul>
+                    <li><strong>Издательство</strong> <span>{{ book.publisher }}</span></li>
+                    <li><strong>Год издания</strong> <span>{{ book.edition_year }}</span></li>
+                    <li><strong>Количество страниц</strong> <span>{{ book.pages_count }}</span></li>
+                    <li><strong>Возрастное ограничение</strong> <span>{{ book.age_limit }}+</span></li>
+                    <li><strong>ISBN</strong> <span>{{ book.isbn }}</span></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}s
