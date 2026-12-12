@@ -22,23 +22,17 @@
                             <span style="color: var(--color-muted); font-size: 12px;">Нет обложки</span>
                         </div>
                     {% endif %}
-
                     <h3 class="book-card_title">{{ book.title }}</h3>
-
                     <p class="book-card_author">
                         {% for author in book.authors.all %}
                             {{ author.name }}{% if not forloop.last %}, {% endif %}
-                        {% empty %}
-                            Автор не указан
-                        {% endfor %}
+                        {% empty %}Автор не указан{% endfor %}
                     </p>
                 </a>
             {% endfor %}
         </div>
     {% else %}
-        <div class="no-books">
-            В этом жанре пока нет книг. Заходите позже!
-        </div>
+        <div class="no-books">В этом жанре пока нет книг. Заходите позже!</div>
     {% endif %}
 
 </main>
