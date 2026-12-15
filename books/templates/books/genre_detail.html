@@ -1,0 +1,45 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ genre.name }} — Книжная полка{% endblock %}
+
+{% block content %}
+<main class="container genre-page">
+
+    <div class="genre-header">
+        <h1 class="genre-title">{{ genre.name }}</h1>
+        <p class="genre-count">Найдено книг: {{ books|length }}</p>
+    </div>
+
+    {% if books %}
+        <div class="books-grid">
+            {% for book in books %}
+                <a href="{% url 'books:book_detail' book_slug=book.slug %}" class="book-card">
+                    {% if book.image %}
+                        <img src="{{ book.image.url }}" alt="{{ book.title }}" class="book-card_cover">
+                    {% else %}
+                        <div class="book-card_cover" style="display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border);">
+                            <span style="color: var(--color-muted); font-size: 12px;">Нет обложки</span>
+                        </div>
+                    {% endif %}
+
+                    <h3 class="book-card_title">{{ book.title }}</h3>
+
+                    <p class="book-card_author">
+                        {% for author in book.authors.all %}
+                            {{ author.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Автор не указан
+                        {% endfor %}
+                    </p>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-books">
+            В этом жанре пока нет книг. Заходите позже!
+        </div>
+    {% endif %}
+
+</main>
+{% endblock %}

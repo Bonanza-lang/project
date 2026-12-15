@@ -1,0 +1,82 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Книжный магазин — Корзина{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'main/cart.css' %}">
+<div class="container">
+
+      <section class="cart">
+        <h1 class="cart_title">Корзина</h1>
+
+        <div class="cart_layout">
+          <div class="cart_items">
+
+            {% for item in cart_items %}
+            <article class="cart-item">
+              {% if item.book.image %}
+                <img class="cart-item_cover" src="{{ item.book.image.url }}" alt="Обложка книги {{ item.book.title }}">
+              {% else %}
+                <div class="cart-item_cover"></div>
+              {% endif %}
+
+              <div class="cart-item_info">
+                <h3 class="cart-item_title">{{ item.book.title }}</h3>
+                <p class="cart-item_author">
+                  {% for author in item.book.authors.all %}
+                    {{ author.name }}{% if not forloop.last %}, {% endif %}
+                  {% empty %}
+                    Автор не указан
+                  {% endfor %}
+                </p>
+                <p class="cart-item_price">{{ item.book.price|floatformat:2 }} ₽</p>
+                <p class="cart-item_quantity">Количество: {{ item.quantity }}</p>
+              </div>
+
+              <div class="cart-item_actions">
+                <form method="post" action="{% url 'cart:remove_from_cart' item.book.pk %}">
+                  {% csrf_token %}
+                  <button class="cart-item_button" type="submit" aria-label="Удалить из корзины">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 6h18"/>
+                      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+                      <path d="M10 11v6"/>
+                      <path d="M14 11v6"/>
+                    </svg>
+                  </button>
+                </form>
+              </div>
+            </article>
+            {% empty %}
+              <p class="cart-empty">Ваша корзина пуста.</p>
+            {% endfor %}
+
+          </div>
+
+          {% if cart_items %}
+          <aside class="cart-summary">
+            <p class="cart-summary_line">
+              <span>{{ total_quantity }} книг(и)</span>
+              <span>{{ total|floatformat:2 }} ₽</span>
+            </p>
+
+            <p class="cart-summary_line cart-summary_line-total">
+              <span>Итого</span>
+              <span>{{ total|floatformat:2 }} ₽</span>
+            </p>
+
+            <a class="cart-summary_button" href="#">Перейти к оформлению</a>
+
+            <form method="post" action="{% url 'cart:clear_cart' %}">
+              {% csrf_token %}
+              <button class="cart-clear_button" type="submit">Очистить корзину</button>
+            </form>
+          </aside>
+          {% endif %}
+        </div>
+      </section>
+
+</div>
+{% endblock %}

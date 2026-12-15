@@ -15,7 +15,7 @@ class AuthorAdmin(admin.ModelAdmin):
 @admin.register(Book)
 class BookAdmin(admin.ModelAdmin):
 
-    list_display = ["title", "get_genres", "get_authors", "slug", "pages_count", "edition_year", "age_limit", "isbn", "publisher", "image"]
+    list_display = ["title", "get_genres", "get_authors", "slug", "pages_count", "edition_year", "age_limit", "isbn", "publisher", "price", "image"]
     list_filter = ["genres", "authors", "age_limit"]
     list_editable = ["pages_count", "edition_year"]
     prepopulated_fields = {'slug': ("title",)}

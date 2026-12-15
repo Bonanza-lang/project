@@ -1,0 +1,140 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Способы связаться с нами{% endblock %}
+
+{% block content %}
+
+<section class="PreHead">
+    <div class="h-text3">
+        <h1>Способы связаться с нами</h1>
+        <p>Мы открыты к синергии и стратегическому диалогу. Если вы видите потенциал для масштабирования нашего каталога или хотите внести вклад в формирование новых проектных инициатив, мы будем рады интегрировать ваш экспертный опыт. Давайте вместе создадим новую главу в развитии нашей экосистемы!
+        Для установления контакта и обсуждения возможностей роста используйте удобные вам каналы коммуникации или свяжитесь с нашей командой поддержки по телефону. Ваш инсайт важен для нашей миссии!
+        </p>
+    </div>
+
+    <div class="h-image3">
+        <img class="image3" src="{% static 'image/photo234.jpg' %}" alt="Изображение">
+    </div>
+</section>
+
+<section class="info-section">
+
+    <div class="articles-container">
+
+        <article class="mini-article">
+            <div class="article-header">
+                <img class="article-icon" src="{% static 'icons/mailbox.svg' %}" alt="Почта">
+                <h3>Электронная Почта</h3>
+            </div>
+            <h5>1234567@mail.ru</h5>
+            <p>Можно написать просто письмо на почту или заполнить форму ниже</p>
+        </article>
+
+        <article class="mini-article">
+            <div class="article-header">
+                <img class="article-icon" src="{% static 'icons/phone.svg' %}" alt="Телефон">
+                <h3>Телефон</h3>
+            </div>
+            <h5>+7 (666)-666-66-66</h5>
+            <p>Просто позвоните или сделайте звонок и просьте трубку, вам перезвонит оператор</p>
+        </article>
+
+        <article class="mini-article">
+            <div class="article-header">
+                <img class="article-icon" src="{% static 'icons/telegram.svg' %}" alt="Telegram">
+                <h3>Telegram</h3>
+            </div>
+            <h5>@ЕдинныйКонтакт</h5>
+            <p>Можете связаться с нами через бота или написать на аккаунт</p>
+        </article>
+
+        <article class="mini-article">
+            <div class="article-header">
+                <img class="article-icon" src="{% static 'icons/whatsapp.svg' %}" alt="WhatsApp">
+                <h3>WhatsApp</h3>
+            </div>
+            <h5>+7 (666)-666-66-66</h5>
+            <p>Просто напишите или совершите звонок</p>
+        </article>
+
+    </div>
+
+    <div class="right-article">
+        <article class="isolated-article">
+            <h2>Я написал, сколько мне ждать ответ?</h2>
+            <p>По электронной почте <span>до 2 рабочих дней</span></p>
+            <p>По телефону <span>в рабочие часы (c 8:00 до 18:20)</span></p>
+            <p>Через мессенджеры <span>до 2 недель</span></p>
+            <p>Через форму <span>до 3 рабочих дней</span></p>
+        </article>
+    </div>
+
+</section>
+
+<!-- Форма -->
+<section class="form-section" id="form-message">
+    <div class="form-left-block">
+
+        <h2>Остались вопросы или вас интересует что-то другое? Напишите нам</h2>
+        <p>Заполните форму ниже, и мы свяжемся с вами.</p>
+
+        {% if messages %}
+            <ul class="messages">
+                {% for msg in messages %}
+                    <li class="message message--{{ msg.tags }}">{{ msg }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form class="main-form" method="post" action="{% url 'main:contact' %}#form-message"></form>
+            {% csrf_token %}
+            <div class="form-row">
+                <input type="text" name="name" placeholder="Ваше имя" minlength="2" maxlength="50">
+                <input type="email" name="email" placeholder="Электронная почта" required>
+            </div>
+
+            <input type="text" name="subject" placeholder="Тема сообщения" minlength="5" maxlength="50">
+
+            <textarea name="message" placeholder="Сообщение" rows="4" maxlength="500" required></textarea>
+
+            <p class="form-hint">
+                <em>*Настоятельно просим писать в теме сообщения: "не могу найти книгу", "сотрудничество", "предложение" и т.д</em>
+            </p>
+
+            <button type="submit" class="submit-btn">Отправить</button>
+        </form>
+    </div>
+
+    <div class="popular-QA">
+        <h2>Часто спрашивают</h2>
+
+        <div class="question">
+            <div class="question-header">
+                <img class="question-icon" src="{% static 'icons/out_of_sight.svg' %}" alt="Иконка книги">
+                <h3>Нужна книга, которой нет в каталоге?</h3>
+            </div>
+            <p>Напишите нам, и мы рассмотрим возможность добавления книги в проект.</p>
+            <a href="{% url 'main:contact' %}#form-message" class="question-link">Предложить книгу &rarr;</a>
+        </div>
+
+        <div class="question">
+            <div class="question-header">
+                <img class="question-icon" src="{% static 'icons/browser.svg' %}" alt="Иконка поиска">
+                <h3>Нужна помощь с поиском книги?</h3>
+            </div>
+            <p>Опишите, что вы ищете, и мы поможем подобрать книгу или жанр.</p>
+        </div>
+
+        <div class="question">
+            <div class="question-header">
+                <img class="question-icon" src="{% static 'icons/cooperation.svg' %}" alt="Иконка сотрудничества">
+                <h3>Хотите сотрудничать с проектом?</h3>
+            </div>
+            <p>Напишите, если у вас есть идеи для подборок, рубрик или партнёрского проекта.</p>
+            <a href="#form-message" class="question-link">Сотрудничество &rarr;</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}<form class="main-form" method="post" action="{% url 'main:contact' %}#form-message"></form>
