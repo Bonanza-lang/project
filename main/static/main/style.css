@@ -1350,3 +1350,53 @@ dialog.reg-modal::backdrop, dialog.auth-modal::backdrop {
     .payment-methods { gap: 8px; }
     .payment-method { padding: 10px 16px; font-size: 14px; }
 }
+/* ============================================================
+   ФОНОВЫЕ ПЯТНА (страница оплаты)
+   ============================================================ */
+.blob-top-right {
+    background-image: url('../image/blob-top.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.blob-middle-right {
+    background-image: url('../image/blob-middle.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.blob-bottom-left {
+    background-image: url('../image/blob-bottom.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.register-switch-link,
+.login-link {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    color: var(--color-text);
+}
+
+.register-switch-link:hover,
+.login-link:hover {
+    text-decoration: underline;
+}
+
+.form-error {
+    color: var(--color-terra);
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.user-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+}

@@ -45,8 +45,14 @@
         </form>
 
         <div class="header-actions">
-            <a href="{% url 'users:sign_in' %}" class="login-btn">Войти</a>
-            <a href="{% url 'users:sign_up' %}" class="register-btn">Регистрация</a>
+            {% if user.is_authenticated %}
+                <span class="user-name">{{ user.username }}</span>
+                <a href="{% url 'users:sign_out' %}" class="login-btn">Выйти</a>
+            {% else %}
+                <button type="button" class="login-btn" id="openSignInBtn">Войти</button>
+                <button type="button" class="register-btn" id="openSignUpBtn">Регистрация</button>
+            {% endif %}
+
             <a href="#" class="cart-btn" aria-label="Корзина">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="9" cy="21" r="1"></circle>
@@ -107,6 +113,154 @@
             <p><a href="#">Политика конфиденциальности</a></p>
         </div>
     </footer>
+
+    <!-- ================= МОДАЛКА ВХОДА ================= -->
+    <dialog class="auth-modal" id="authModal">
+        <section class="auth-card">
+            <div class="decor-circle"></div>
+            <button type="button" class="auth-close-btn" id="closeAuthBtn" aria-label="Закрыть">&times;</button>
+            <h2 class="auth-heading">Вход в аккаунт</h2>
+
+            <div class="modal-body-grid">
+                <div class="modal-form-side">
+                    <form method="post" action="{% url 'users:sign_in' %}">
+                        {% csrf_token %}
+                        {% if sign_in_error %}
+                            <p class="form-error">{{ sign_in_error }}</p>
+                        {% endif %}
+
+                        <div class="auth-field">
+                            <label class="auth-label">Введите имя:</label>
+                            <input type="text" name="name" class="auth-input" minlength="2" maxlength="50" required>
+                        </div>
+
+                        <div class="auth-field">
+                            <label class="auth-label">Введите пароль:</label>
+                            <input type="password" name="password" class="auth-input" minlength="4" maxlength="100" required>
+                        </div>
+
+                        <div class="register-switch-wrap">
+                            <button type="button" class="register-switch-link" id="switchToSignUp">У меня нет аккаунта. Зарегистрироваться</button>
+                        </div>
+
+                        <div class="auth-submit-wrap">
+                            <button type="submit" class="auth-submit-btn">Войти</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="modal-visual-side">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="54" stroke="#DED9CF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+                        <rect x="38" y="54" width="44" height="34" rx="6" stroke="#DED9CF" stroke-width="2.5"/>
+                        <path d="M46 54V42C46 34.268 52.268 28 60 28C67.732 28 74 34.268 74 42V54" stroke="#DED9CF" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="60" cy="69" r="3.5" fill="#B87961"/>
+                        <path d="M60 72.5V78" stroke="#B87961" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <p class="modal-visual-caption">С возвращением! Введите данные для быстрого доступа</p>
+                </div>
+            </div>
+        </section>
+    </dialog>
+
+    <!-- ================= МОДАЛКА РЕГИСТРАЦИИ ================= -->
+    <dialog class="reg-modal" id="regModal">
+        <section class="reg-section">
+            <div class="decor-circle"></div>
+            <button type="button" class="close-btn" id="closeRegBtn" aria-label="Закрыть">&times;</button>
+            <h2 class="reg-title">Регистрация</h2>
+
+            <div class="modal-body-grid">
+                <div class="modal-form-side">
+                    <form method="post" action="{% url 'users:sign_up' %}">
+                        {% csrf_token %}
+                        {% if sign_up_error %}
+                            <p class="form-error">{{ sign_up_error }}</p>
+                        {% endif %}
+
+                        <div class="field-group">
+                            <label class="field-label">Введите имя:</label>
+                            <input type="text" name="name" class="field-input" minlength="2" maxlength="50" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">Введите пароль:</label>
+                            <input type="password" name="password" class="field-input" minlength="4" maxlength="100" required>
+                        </div>
+
+                        <div class="login-link-wrap">
+                            <button type="button" class="login-link" id="switchToSignIn">Я уже зарегистрирован. Войти</button>
+                        </div>
+
+                        <div class="btn-wrap">
+                            <button type="submit" class="reg-btn">Зарегистрироваться</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="modal-visual-side">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="54" stroke="#DED9CF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+                        <circle cx="60" cy="46" r="16" stroke="#DED9CF" stroke-width="2.5"/>
+                        <path d="M32 88C32 73.6406 44.536 62 60 62C75.464 62 88 73.6406 88 88" stroke="#DED9CF" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M84 32V44M78 38H90" stroke="#B87961" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <p class="modal-visual-caption">Создайте профиль, чтобы сохранить ваши данные и настройки</p>
+                </div>
+            </div>
+        </section>
+    </dialog>
+
+    <script>
+        (function () {
+            const authModal = document.getElementById('authModal');
+            const regModal = document.getElementById('regModal');
+
+            const openSignInBtn = document.getElementById('openSignInBtn');
+            const openSignUpBtn = document.getElementById('openSignUpBtn');
+            const closeAuthBtn = document.getElementById('closeAuthBtn');
+            const closeRegBtn = document.getElementById('closeRegBtn');
+            const switchToSignUp = document.getElementById('switchToSignUp');
+            const switchToSignIn = document.getElementById('switchToSignIn');
+
+            if (openSignInBtn && authModal) {
+                openSignInBtn.addEventListener('click', () => authModal.showModal());
+            }
+            if (openSignUpBtn && regModal) {
+                openSignUpBtn.addEventListener('click', () => regModal.showModal());
+            }
+            if (closeAuthBtn && authModal) {
+                closeAuthBtn.addEventListener('click', () => authModal.close());
+            }
+            if (closeRegBtn && regModal) {
+                closeRegBtn.addEventListener('click', () => regModal.close());
+            }
+            if (switchToSignUp && authModal && regModal) {
+                switchToSignUp.addEventListener('click', () => {
+                    authModal.close();
+                    regModal.showModal();
+                });
+            }
+            if (switchToSignIn && authModal && regModal) {
+                switchToSignIn.addEventListener('click', () => {
+                    regModal.close();
+                    authModal.showModal();
+                });
+            }
+
+            // клик по backdrop — закрыть
+            [authModal, regModal].forEach(modal => {
+                if (!modal) return;
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) modal.close();
+                });
+            });
+
+            // если пришли с ошибкой — открыть нужную модалку
+            {% if sign_in_error and authModal %}authModal.showModal();{% endif %}
+            {% if sign_up_error and regModal %}regModal.showModal();{% endif %}
+        })();
+    </script>
 
 </body>
 </html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформление покупки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="checkout-wrapper">
+    <!-- Пятна не трогаем -->
+    <img src="blob-top.svg" alt="" class="blob blob-top-right">
+    <img src="blob-middle.svg" alt="" class="blob blob-middle-right">
+    <img src="blob-bottom.svg" alt="" class="blob blob-bottom-left">
+
+    <div class="content">
+      <!-- Тёмно-зелёная плашка заголовка -->
+      <header class="checkout-title-bar">
+        <h1>Оформление покупки</h1>
+      </header>
+
+      <!-- Секция товаров со скроллом -->
+      <section class="products-section">
+        <div class="section-header-row">
+          <div class="dashed-title">Выбранные товары</div>
+          <div class="price-column-title">Стоимость</div>
+        </div>
+
+        <!-- Для Django: оборачивается в цикл {% for item in cart %} -->
+        <div class="products-scroll-list">
+          <div class="product-row">
+            <div class="product-card"><span class="item-num">1.</span> Книга: «Название»</div>
+            <div class="product-price">45 ₽</div>
+          </div>
+
+          <div class="product-row">
+            <div class="product-card"><span class="item-num">2.</span> Книга: «Название»</div>
+            <div class="product-price">456 ₽</div>
+          </div>
+
+          <div class="product-row">
+            <div class="product-card"><span class="item-num">3.</span> Книга: «Дополнительная»</div>
+            <div class="product-price">320 ₽</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Поле ввода Email -->
+      <section class="email-section">
+        <div class="dashed-title">Куда отправить чек и ключ к книге</div>
+        <input type="email" name="email" class="email-input" placeholder="example@mail.ru" required>
+      </section>
+
+      <!-- Способ оплаты и QR -->
+      <section class="payment-section">
+        <div class="payment-method-info">
+          <div class="dashed-title">Способ оплаты</div>
+          <div class="payment-badge">
+            <span class="payment-dot"></span>
+            СБП по QR-коду
+          </div>
+        </div>
+
+        <div class="qr-area">
+          <!-- data-payment-url для подстановки ссылки из Django -->
+          <div class="qr-box" id="qr-container" data-payment-url="https://nspk.ru"></div>
+          <div class="qr-caption">Отсканируйте код в приложении банка</div>
+          <div class="qr-timer">
+            Код действителен: <span id="valid-until">до 13:30</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Итоговая сумма (для Django: {{ total_price }} руб) -->
+      <footer class="total-section">
+        <div class="total-label">Итог:</div>
+        <div class="total-amount">501 руб</div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="pay_form.js"></script>
+</body>
+</html>

@@ -39,7 +39,8 @@ class Book(models.Model):
     publisher = models.CharField(max_length = 100, db_index = True)
     price = models.DecimalField(decimal_places=2, max_digits=10, blank=False, null=True, validators=[MinValueValidator(Decimal("0.00"))])
     image = models.ImageField(upload_to="books/%Y/%m/%d", blank=True)
-
+    created_at = models.DateTimeField(auto_now_add=True, null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True, null=True, blank=True)
     class Meta:
         ordering = ('title',)
         verbose_name = 'Книга'
