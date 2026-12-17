@@ -1,0 +1,66 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Вход — Книжная полка{% endblock %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Вход в аккаунт</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <dialog class="auth-modal" id="authModal">
+  <section class="auth-card">
+    <div class="decor-circle"></div>
+    <button type="button" class="auth-close-btn" id="closeAuthBtn" aria-label="Закрыть">&times;</button>
+    <h2 class="auth-heading">Вход в аккаунт</h2>
+
+    <div class="modal-body-grid">
+      <!-- Левая часть с формой -->
+      <div class="modal-form-side">
+        <form method="dialog">
+          <div class="auth-field">
+            <label class="auth-label">Введите имя:</label>
+            <input type="text" name="name" class="auth-input" minlength="2" maxlength="50" required autofocus>
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label">Введите номер или почту:</label>
+            <input type="text" name="contact" class="auth-input" minlength="4" maxlength="100" required>
+          </div>
+
+          <div class="register-switch-wrap">
+            <a href="form_registr.html" class="register-switch-link">У меня нет аккаунта. Зарегистрироваться</a>
+          </div>
+
+          <div class="auth-submit-wrap">
+            <button type="submit" class="auth-submit-btn">Войти</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Правая часть в болотном цвете с иконкой -->
+      <div class="modal-visual-side">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://w3.org">
+          <circle cx="60" cy="60" r="54" stroke="#DED9CF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+          <rect x="38" y="54" width="44" height="34" rx="6" stroke="#DED9CF" stroke-width="2.5"/>
+          <path d="M46 54V42C46 34.268 52.268 28 60 28C67.732 28 74 34.268 74 42V54" stroke="#DED9CF" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="60" cy="69" r="3.5" fill="#B87961"/>
+          <path d="M60 72.5V78" stroke="#B87961" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <p class="modal-visual-caption">С возвращением! Введите данные для быстрого доступа</p>
+      </div>
+    </div>
+  </section>
+</dialog>
+
+
+  <script src="entrance.js"></script>
+
+</body>
+</html>
+{% endblock %}
