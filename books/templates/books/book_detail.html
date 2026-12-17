@@ -31,16 +31,12 @@
 
             <p class="book-price">{{ book.price|floatformat:0 }} ₽</p>
 
-<<<<<<< Updated upstream
-            <button class="add-to-cart-btn" data-book-id="{{ book.pk }}">Добавить в корзину</button>
-=======
             <form method="post" action="{% url 'cart:add_to_cart' book_id=book.pk %}">
                 {% csrf_token %}
                 <button type="submit" class="add-to-cart-btn">
                     Добавить в корзину
                 </button>
             </form>
->>>>>>> Stashed changes
 
             {% if book.description %}
             <div class="book-description">

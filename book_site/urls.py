@@ -24,11 +24,7 @@ urlpatterns = [
     path('', include('main.urls')),
     path('', include('books.urls')),
     path("users/", include("users.urls")),   
-<<<<<<< Updated upstream
-    #path('cart/', include('cart.urls')),
-=======
     path('cart/', include('cart.urls')),
->>>>>>> Stashed changes
 ]
 
 if settings.DEBUG:

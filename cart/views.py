@@ -1,8 +1,5 @@
-from django.shortcuts import render
+from decimal import Decimal
 
-<<<<<<< Updated upstream
-# Create your views here.
-=======
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -67,4 +64,3 @@ def clear_cart(request):
     request.session["cart"] = {}
     request.session.modified = True
     return redirect("cart:cart_view")
->>>>>>> Stashed changes
